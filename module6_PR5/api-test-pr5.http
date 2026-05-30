@@ -1,0 +1,93 @@
+### 1. Логин admin
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{"username": "admin", "password": "password"}
+
+###
+
+### 2. Логин user
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{"username": "user", "password": "1234"}
+
+###
+
+### 3. Логин — неверный пароль
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{"username": "admin", "password": "wrongpass"}
+
+###
+
+### 4. Все премии — открытый эндпоинт
+GET http://localhost:8080/prizes
+
+###
+
+### 5. Профиль без токена
+GET http://localhost:8080/users/me
+
+###
+
+### 6. Профиль с токеном
+GET http://localhost:8080/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 7. Мои избранные премии
+GET http://localhost:8080/users/me/prizes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 8. Добавить премию 1 в избранное (Physics 2024)
+POST http://localhost:8080/users/me/prizes/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 9. Добавить премию 2 в избранное (Chemistry 2024)
+POST http://localhost:8080/users/me/prizes/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 10. Добавить премию 1 повторно
+POST http://localhost:8080/users/me/prizes/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 11. Мои избранные после добавления
+GET http://localhost:8080/users/me/prizes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 12. Удалить премию 1 из избранного
+DELETE http://localhost:8080/users/me/prizes/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 13. Мои избранные после удаления
+GET http://localhost:8080/users/me/prizes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 14. Удалить несуществующую в избранном
+DELETE http://localhost:8080/users/me/prizes/999
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###
+
+### 15. Добавить несуществующую премию
+POST http://localhost:8080/users/me/prizes/9999
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3MzIzNjl9.8cLwlGgAXZz2QvTQpfN1PEI_PPf8jib1C2ZybRwXk1U
+
+###

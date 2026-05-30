@@ -1,0 +1,52 @@
+### 1. Логин правильные данные
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{"username": "admin", "password": "password"}
+
+### 2. Логин неверный пароль
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{"username": "admin", "password": "wrongpass"}
+
+###
+
+### 3. Список всех премий БЕЗ токена
+GET http://localhost:8080/prizes
+
+###
+
+### 4. Список всех премий С токеном
+GET http://localhost:8080/prizes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3Mjc2MTZ9.6M4sACnqlLHguFIFrpIVv452wd2hXrKgZM1dIvRQjrE
+
+###
+
+### 5. Премия по году и категории
+GET http://localhost:8080/prizes/2024/physics
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3Mjc2MTZ9.6M4sACnqlLHguFIFrpIVv452wd2hXrKgZM1dIvRQjrE
+
+###
+
+### 6. Другая премия
+GET http://localhost:8080/prizes/2023/medicine
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3Mjc2MTZ9.6M4sACnqlLHguFIFrpIVv452wd2hXrKgZM1dIvRQjrE
+
+###
+
+### 7. Лауреаты конкретной премии
+GET http://localhost:8080/prizes/2024/physics/laureates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3Mjc2MTZ9.6M4sACnqlLHguFIFrpIVv452wd2hXrKgZM1dIvRQjrE
+
+###
+
+### 8. Лауреаты 2023 — медицина
+GET http://localhost:8080/prizes/2023/medicine/laureates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3Mjc2MTZ9.6M4sACnqlLHguFIFrpIVv452wd2hXrKgZM1dIvRQjrE
+
+###
+
+### 9. Несуществующая премия
+GET http://localhost:8080/prizes/1800/physics
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb20uZXhhbXBsZS5ub2JlbGFwaSIsImF1ZCI6Im5vYmVsLXByaXplLWFwaSIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOjE3Nzk3Mjc2MTZ9.6M4sACnqlLHguFIFrpIVv452wd2hXrKgZM1dIvRQjrE
